@@ -1,0 +1,555 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build frontend",
+			"type": "shell",
+			"command": "npm.cmd",
+			"args": [
+				"--prefix",
+				"car-rental-management-system/frontend",
+				"run",
+				"build"
+			],
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Check backend syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"car-rental-management-system/backend/server.js"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Check backend files",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const fs=require('fs');const vm=require('vm');const files=['server.js','database.js','utils/apiError.js','middleware/authMiddleware.js','routes/authRoutes.js','routes/carRoutes.js','routes/bookingRoutes.js','routes/paymentRoutes.js','routes/dashboardRoutes.js','routes/returnRoutes.js'].map(file=>'car-rental-management-system/backend/'+file);for(const file of files){new vm.Script(fs.readFileSync(file,'utf8'),{filename:file});console.log('PASS '+file)}"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Check backend syntax files",
+			"type": "shell",
+			"command": "node --check car-rental-management-system/backend/server.js; node --check car-rental-management-system/backend/database.js; node --check car-rental-management-system/backend/utils/apiError.js; node --check car-rental-management-system/backend/middleware/authMiddleware.js; node --check car-rental-management-system/backend/routes/authRoutes.js; node --check car-rental-management-system/backend/routes/carRoutes.js; node --check car-rental-management-system/backend/routes/bookingRoutes.js; node --check car-rental-management-system/backend/routes/paymentRoutes.js; node --check car-rental-management-system/backend/routes/dashboardRoutes.js; node --check car-rental-management-system/backend/routes/returnRoutes.js",
+			"problemMatcher": []
+		},
+		{
+			"label": "Ping XAMPP MySQL",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysqladmin.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"ping"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Check mysqld process",
+			"type": "shell",
+			"command": "Get-Process mysqld -ErrorAction SilentlyContinue | Select-Object Id,Path; Get-Service *mysql* -ErrorAction SilentlyContinue | Select-Object Name,Status,DisplayName",
+			"problemMatcher": []
+		},
+		{
+			"label": "Start existing XAMPP MySQL",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysqld.exe",
+			"args": [
+				"--defaults-file=C:\\xampp\\mysql\\bin\\my.ini"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Ping XAMPP MySQL",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysqladmin.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"ping"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspect MySQL databases",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"--table",
+				"-e",
+				"SELECT VERSION() AS mysql_version; SHOW DATABASES;"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Backup current MySQL databases",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysqldump.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"--all-databases",
+				"--routines",
+				"--events",
+				"--single-transaction",
+				"--result-file=C:\\xampp\\backup\\before-car-rental-20261101.sql"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Create car rental schema",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"-e",
+				"SOURCE C:/Users/nikke/OneDrive/Desktop/project/car-rental-management-system/database/schema.sql;"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify fresh database schema",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"--table",
+				"-e",
+				"USE car_rental; SHOW TABLES; SELECT COUNT(*) AS users FROM users; SELECT COUNT(*) AS cars FROM cars; SELECT COUNT(*) AS bookings FROM bookings; SELECT COUNT(*) AS payments FROM payments; SELECT COUNT(*) AS returns_count FROM returns;"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Run car rental migration",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"-e",
+				"SOURCE C:/Users/nikke/OneDrive/Desktop/project/car-rental-management-system/database/migrate_cars.sql;"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify migrated MySQL data",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"--table",
+				"-e",
+				"USE car_rental; SELECT COUNT(*) AS requested_catalog_models FROM cars WHERE (brand='BMW' AND model IN ('3 Series','5 Series')) OR (brand='Mercedes-Benz' AND model IN ('C-Class','E-Class')) OR (brand='Audi' AND model IN ('A4','Q5')) OR (brand='Toyota' AND model IN ('Fortuner','Innova Crysta')) OR (brand='Hyundai' AND model IN ('Creta','Verna')) OR (brand='Kia' AND model='Seltos') OR (brand='Mahindra' AND model='XUV700'); SELECT COUNT(*) AS missing_required_fields FROM cars WHERE brand IS NULL OR model IS NULL OR year IS NULL OR car_type IS NULL OR fuel_type IS NULL OR transmission IS NULL OR seats IS NULL OR price_per_day IS NULL OR image_url IS NULL OR image_url='' OR color IS NULL OR registration_no IS NULL OR features IS NULL OR description IS NULL; SELECT brand,model,COUNT(*) AS records FROM cars GROUP BY LOWER(brand),LOWER(model) HAVING COUNT(*)>1; SELECT COUNT(*) AS users FROM users; SELECT COUNT(*) AS bookings FROM bookings; SELECT COUNT(*) AS payments FROM payments; SELECT COUNT(*) AS returns_count FROM returns; SELECT TABLE_NAME,CONSTRAINT_NAME,REFERENCED_TABLE_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA='car_rental' AND REFERENCED_TABLE_NAME IS NOT NULL ORDER BY TABLE_NAME,CONSTRAINT_NAME; SELECT TABLE_NAME,INDEX_NAME,NON_UNIQUE FROM information_schema.STATISTICS WHERE TABLE_SCHEMA='car_rental' AND INDEX_NAME IN ('uq_cars_brand_model','uq_cars_registration_no','idx_bookings_overlap') GROUP BY TABLE_NAME,INDEX_NAME,NON_UNIQUE ORDER BY TABLE_NAME,INDEX_NAME;"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify migrated MySQL data",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"-t",
+				"-e",
+				"SOURCE C:/xampp/backup/verify_car_rental.sql;"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify migration SQL file",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"-t",
+				"-e",
+				"SOURCE C:/xampp/backup/verify_car_rental.sql;"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspect existing user identities",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"--table",
+				"-e",
+				"SELECT id,email,role FROM car_rental.users ORDER BY id;"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Create isolated test admin",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"C:\\xampp\\backup\\create_test_admin.js"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Check integration test script",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"C:\\xampp\\backup\\run_car_rental_integration.js"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Check integration test script",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"C:\\xampp\\backup\\run_car_rental_integration.js"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Run real MySQL integration tests",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"C:\\xampp\\backup\\run_car_rental_integration.js"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Re-run idempotent car migration",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"-e",
+				"SOURCE C:/Users/nikke/OneDrive/Desktop/project/car-rental-management-system/database/migrate_cars.sql;"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Apply repaired legacy image URLs",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"-e",
+				"SOURCE C:/Users/nikke/OneDrive/Desktop/project/car-rental-management-system/database/migrate_cars.sql;"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Final frontend production build",
+			"type": "shell",
+			"command": "npm.cmd",
+			"args": [
+				"--prefix",
+				"car-rental-management-system/frontend",
+				"run",
+				"build"
+			],
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Audit MySQL test data integrity",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"-t",
+				"-e",
+				"SOURCE C:/xampp/backup/audit_car_rental.sql;"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Backfill payment references",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"-e",
+				"SOURCE C:/Users/nikke/OneDrive/Desktop/project/car-rental-management-system/database/migrate_cars.sql;"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify payment references",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"-t",
+				"-e",
+				"SOURCE C:/xampp/backup/verify_payment_references.sql;"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Final Car Rental Production Build",
+			"type": "shell",
+			"command": "npm.cmd",
+			"args": [
+				"--prefix",
+				"car-rental-management-system/frontend",
+				"run",
+				"build"
+			],
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Final integration database audit",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"-t",
+				"-e",
+				"SOURCE C:/xampp/backup/final_integration_audit.sql;"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Backup before migration audit",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysqldump.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"--all-databases",
+				"--routines",
+				"--events",
+				"--single-transaction",
+				"--result-file=C:\\xampp\\backup\\before-quality-audit-rerun-20261101.sql"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Validate idempotent migration",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"-e",
+				"SOURCE C:/Users/nikke/OneDrive/Desktop/project/car-rental-management-system/database/migrate_cars.sql;"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Build after route image fix",
+			"type": "shell",
+			"command": "npm.cmd",
+			"args": [
+				"--prefix",
+				"car-rental-management-system/frontend",
+				"run",
+				"build"
+			],
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Generate schema demo password hash",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"C:\\xampp\\backup\\generate_demo_hash.js"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Backup before migration rerun fix",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysqldump.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"--all-databases",
+				"--routines",
+				"--events",
+				"--single-transaction",
+				"--result-file=C:\\xampp\\backup\\before-audit-migration-fix-20261101.sql"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Prepare migration preservation probe",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"-e",
+				"SOURCE C:/xampp/backup/migration_preserve_test.sql;"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Test migration preserves admin changes",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"-e",
+				"SOURCE C:/Users/nikke/OneDrive/Desktop/project/car-rental-management-system/database/migrate_cars.sql;"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify migration preserves probe values",
+			"type": "shell",
+			"command": "C:\\xampp\\mysql\\bin\\mysql.exe",
+			"args": [
+				"--protocol=tcp",
+				"-h",
+				"127.0.0.1",
+				"-P",
+				"3306",
+				"-u",
+				"root",
+				"--batch",
+				"--skip-column-names",
+				"-e",
+				"SELECT price_per_day,image_url FROM car_rental.cars WHERE id=27;"
+			],
+			"problemMatcher": []
+		}
+	]
+}

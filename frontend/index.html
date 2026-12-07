@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeDrive | Premium Car Rental</title>
+    <meta name="description" content="Rent premium cars from LuxeDrive. BMW, Mercedes, Audi, Toyota and more. Transparent pricing, instant booking, and 24/7 support.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <div class="drive-intro" id="driveIntro" aria-label="Loading LuxeDrive">
+        <div class="intro-road-lines" aria-hidden="true"></div>
+        <div class="intro-copy"><span> LUXE</span>DRIVE <small>PREMIUM CAR RENTAL</small></div>
+        <div class="intro-car" aria-hidden="true">
+            <div class="intro-car-shadow"></div>
+            <div class="intro-car-body">
+                <div class="intro-car-window intro-car-window-front"></div>
+                <div class="intro-car-window intro-car-window-back"></div>
+                <div class="intro-car-hood"></div>
+                <div class="intro-car-light"></div>
+                <div class="intro-car-grille"></div>
+            </div>
+            <div class="intro-wheel intro-wheel-front"></div>
+            <div class="intro-wheel intro-wheel-back"></div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar" id="mainNavbar">
+        <div class="logo">
+            <i class="fa-solid fa-car-burst"></i>
+            Luxe<span>Drive</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#" id="navHome" onclick="app.navigate('home')" class="active">Home</a>
+            <a href="#" id="navCars" onclick="app.navigate('cars')">Our Fleet</a>
+            <div id="authNavLinks">
+                <a href="#" class="btn-primary" onclick="app.navigate('login'); return false;"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+            </div>
+            <div id="userNavLinks" style="display:none;">
+                <a href="#" onclick="app.navigate('dashboard')" id="dashboardLink">Dashboard</a>
+                <a href="#" onclick="app.logout()" class="btn-outline">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="appContainer">
+
+        <!-- ======== VIEW: HOME ======== -->
+        <section id="view-home" class="view active">
+
+            <!-- Hero -->
+            <div class="hero">
+                <div class="hero-bg-gradient"></div>
+                <div class="hero-grid-overlay"></div>
+
+                <div class="hero-content reveal">
+                    <div class="hero-badge"><i class="fa-solid fa-circle-check"></i> Premium Car Rental Experience</div>
+                    <h1>Drive the car you <span class="accent">deserve</span></h1>
+                    <p>Experience luxury and performance with our handpicked fleet of premium cars. Transparent pricing, instant booking, and doorstep delivery.</p>
+                    <div class="hero-cta">
+                        <button class="btn-primary btn-large" onclick="app.navigate('cars')">
+                            <i class="fa-solid fa-magnifying-glass"></i> Browse Fleet
+                        </button>
+                        <button class="btn-outline btn-large" onclick="app.navigate('login')">
+                            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div>
+                            <div class="hero-stat-value">12+</div>
+                            <div class="hero-stat-label">Premium Cars</div>
+                        </div>
+                        <div>
+                            <div class="hero-stat-value">₹2.8K</div>
+                            <div class="hero-stat-label">Starting per day</div>
+                        </div>
+                        <div>
+                            <div class="hero-stat-value">24/7</div>
+                            <div class="hero-stat-label">Support</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-3d reveal reveal-delay-2">
+                    <div class="hero-3d-wrapper">
+                        <div class="hero-glow-ring"></div>
+                        <div class="hero-car-scene" role="img" aria-label="Interactive 3D red sports car">
+                            <div class="hero-car-platform"></div>
+                            <div class="hero-car">
+                                <div class="hero-car-glow"></div>
+                                <div class="hero-car-roof"></div>
+                                <div class="hero-car-window hero-car-window-front"></div>
+                                <div class="hero-car-window hero-car-window-back"></div>
+                                <div class="hero-car-hood"></div>
+                                <div class="hero-car-headlight"></div>
+                                <div class="hero-car-grille"></div>
+                                <div class="hero-car-wheel hero-car-wheel-front"></div>
+                                <div class="hero-car-wheel hero-car-wheel-back"></div>
+                            </div>
+                            <div class="hero-car-label"><i class="fa-solid fa-cube"></i> 360° showroom view</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="features-section">
+                <div class="section-label">Why LuxeDrive?</div>
+                <h2 class="section-title reveal">Everything you need to rent smarter</h2>
+                <p class="section-subtitle reveal">A curated fleet of premium vehicles with transparent pricing and a seamless booking experience.</p>
+                <div class="features-grid">
+                    <button class="feature-card reveal reveal-delay-1" onclick="app.openFeatureDetails('compare')">
+                        <div class="feature-icon"><i class="fa-solid fa-cube"></i></div>
+                        <h3>Compare every detail</h3>
+                        <p>See specifications, features, fuel type, transmission, and price before you book.</p>
+                    </button>
+                    <button class="feature-card reveal reveal-delay-2" onclick="app.openFeatureDetails('verified')">
+                        <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>Verified fleet</h3>
+                        <p>Every car is regularly inspected, insured, and maintained for a safe journey.</p>
+                    </button>
+                    <button class="feature-card reveal reveal-delay-3" onclick="app.openFeatureDetails('prices')">
+                        <div class="feature-icon"><i class="fa-solid fa-tags"></i></div>
+                        <h3>Transparent pricing</h3>
+                        <p>Know your total cost upfront. Price per day × number of days — no hidden charges.</p>
+                    </button>
+                    <button class="feature-card reveal reveal-delay-1" onclick="app.openFeatureDetails('booking')">
+                        <div class="feature-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                        <h3>Instant booking</h3>
+                        <p>Select your car, pick your dates and confirm your booking in under 60 seconds.</p>
+                    </button>
+                    <button class="feature-card reveal reveal-delay-2" onclick="app.openFeatureDetails('models')">
+                        <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <h3>Premium models</h3>
+                        <p>Choose from BMW, Mercedes-Benz, Audi, Toyota, Hyundai, Kia, and Mahindra.</p>
+                    </button>
+                    <button class="feature-card reveal reveal-delay-3" onclick="app.openFeatureDetails('decisions')">
+                        <div class="feature-icon"><i class="fa-solid fa-star"></i></div>
+                        <h3>Made for real decisions</h3>
+                        <p>Filter by type, sort by price, view full details, and book in one smooth flow.</p>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ======== VIEW: CARS / FLEET ======== -->
+        <section id="view-cars" class="view">
+            <div class="cars-page-header">
+                <div class="section-label">Our Fleet</div>
+                <h2>Find your perfect car</h2>
+                <p id="fleetSubtitle">Browse our premium collection of rental vehicles</p>
+            </div>
+
+            <!-- Sticky Filters Bar -->
+            <div class="filters-bar">
+                <div class="filter-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchBrand" placeholder="Search brand or model…" oninput="app.filterCars()">
+                </div>
+                <div class="filter-chips" id="typeChips">
+                    <button class="chip active" data-type="all" onclick="app.setTypeFilter('all', this)">All</button>
+                    <button class="chip" data-type="Sedan" onclick="app.setTypeFilter('Sedan', this)">Sedan</button>
+                    <button class="chip" data-type="SUV" onclick="app.setTypeFilter('SUV', this)">SUV</button>
+                    <button class="chip" data-type="MPV" onclick="app.setTypeFilter('MPV', this)">MPV</button>
+                    <button class="chip" data-type="Luxury" onclick="app.setTypeFilter('Luxury', this)">Luxury</button>
+                </div>
+                <select class="filter-select" id="sortSelect" onchange="app.filterCars()">
+                    <option value="default">Sort: Default</option>
+                    <option value="price_asc">Price: Low to High</option>
+                    <option value="price_desc">Price: High to Low</option>
+                    <option value="name_asc">Name: A–Z</option>
+                </select>
+            </div>
+
+            <div class="cars-container">
+                <div class="cars-results-count" id="carsCount"></div>
+                <div class="cars-grid" id="carsContainer">
+                    <!-- Skeleton loaders shown by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ======== VIEW: CAR DETAIL ======== -->
+        <section id="view-car-detail" class="view">
+            <div class="car-detail-container" id="carDetailContainer">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ======== VIEW: LOGIN ======== -->
+        <section id="view-login" class="view">
+            <div class="auth-container">
+                <div class="auth-card glass-panel">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to manage your bookings and enjoy exclusive rental deals.</p>
+                    <form id="loginForm" onsubmit="app.handleLogin(event)">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="loginEmail" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" placeholder="••••••••" required>
+                        </div>
+                        <p id="loginError" class="error-msg"></p>
+                        <button type="submit" class="btn-primary w-100"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+                    </form>
+                    <p class="auth-switch">Don't have an account? <a href="#" onclick="app.navigate('register')">Create one free</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======== VIEW: REGISTER ======== -->
+        <section id="view-register" class="view">
+            <div class="auth-container">
+                <div class="auth-card glass-panel">
+                    <h2>Create Account</h2>
+                    <p>Join LuxeDrive to book premium cars and manage your rentals.</p>
+                    <form id="registerForm" onsubmit="app.handleRegister(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="regName" placeholder="Your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="regEmail" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="text" id="regPhone" placeholder="+91 XXXXX XXXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="regPassword" placeholder="Create a strong password" required>
+                        </div>
+                        <p id="regError" class="error-msg"></p>
+                        <button type="submit" class="btn-primary w-100"><i class="fa-solid fa-user-plus"></i> Create Account</button>
+                    </form>
+                    <p class="auth-switch">Already have an account? <a href="#" onclick="app.navigate('login')">Sign in</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======== VIEW: CUSTOMER DASHBOARD ======== -->
+        <section id="view-dashboard" class="view">
+            <div class="dashboard-section">
+                <div class="dashboard-welcome glass-panel">
+                    <div>
+                        <h3>Welcome back, <span id="customerName">Customer</span>!</h3>
+                        <p>Manage your bookings and explore new rental options.</p>
+                    </div>
+                    <button class="btn-primary" onclick="app.navigate('cars')"><i class="fa-solid fa-car"></i> Browse Fleet</button>
+                </div>
+
+                <div class="section-label">Booking History</div>
+                <h2 class="section-title">My Bookings</h2>
+                <div class="table-responsive" style="margin-top:20px;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Car</th>
+                                <th>Rental Date</th>
+                                <th>Return Date</th>
+                                <th>Days</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customerBookingsBody">
+                            <tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:40px;">No bookings yet. <a href="#" onclick="app.navigate('cars')" style="color:var(--accent)">Browse the fleet →</a></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======== VIEW: ADMIN DASHBOARD ======== -->
+        <section id="view-admin" class="view">
+            <div class="dashboard-section">
+                <div class="section-label">Admin Panel</div>
+                <h2 class="section-title">Dashboard Overview</h2>
+
+                <div class="stats-grid" style="margin-top:28px;">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-car"></i></div>
+                        <div><h4 id="statTotalCars">0</h4><p>Total Cars</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                        <div><h4 id="statAvailableCars">0</h4><p>Available</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                        <div><h4 id="statCustomers">0</h4><p>Customers</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                        <div><h4 id="statRevenue">₹0</h4><p>Total Revenue</p></div>
+                    </div>
+                </div>
+
+                <!-- Admin Tabs -->
+                <div class="admin-tabs" id="adminTabs">
+                    <button class="admin-tab active" onclick="app.switchAdminTab('bookings', this)">Manage Bookings</button>
+                    <button class="admin-tab" onclick="app.switchAdminTab('fleet', this)">Manage Fleet</button>
+                    <button class="admin-tab" onclick="app.switchAdminTab('addCar', this)">Add New Car</button>
+                </div>
+
+                <!-- Bookings Panel -->
+                <div class="admin-tab-content active" id="adminTab-bookings">
+                    <div class="admin-panel glass-panel">
+                        <h3>Manage Bookings</h3>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th><th>Customer</th><th>Car</th><th>Dates</th><th>Amount</th><th>Status</th><th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminBookingsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fleet Management Panel -->
+                <div class="admin-tab-content" id="adminTab-fleet">
+                    <div class="admin-panel glass-panel">
+                        <h3>Fleet Management</h3>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Car</th><th>Category</th><th>Price/Day</th><th>Status</th><th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminFleetBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add / Edit Car Panel -->
+                <div class="admin-tab-content" id="adminTab-addCar">
+                    <div class="admin-panel glass-panel">
+                        <h3 id="carFormTitle">Add New Car</h3>
+                        <input type="hidden" id="editCarId">
+                        <div class="form-row">
+                            <div class="form-group" style="flex:1">
+                                <label>Brand</label>
+                                <input type="text" id="carBrand" placeholder="e.g. BMW" required>
+                            </div>
+                            <div class="form-group" style="flex:1">
+                                <label>Model</label>
+                                <input type="text" id="carModel" placeholder="e.g. 3 Series" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group" style="flex:1">
+                                <label>Year</label>
+                                <input type="number" id="carYear" placeholder="2024" min="2000" max="2030" required>
+                            </div>
+                            <div class="form-group" style="flex:1">
+                                <label>Category</label>
+                                <select id="carType" required>
+                                    <option value="Sedan">Sedan</option>
+                                    <option value="SUV">SUV</option>
+                                    <option value="MPV">MPV</option>
+                                    <option value="Coupe">Coupe</option>
+                                    <option value="Luxury Sedan">Luxury Sedan</option>
+                                    <option value="Luxury SUV">Luxury SUV</option>
+                                    <option value="Premium SUV">Premium SUV</option>
+                                    <option value="Premium MPV">Premium MPV</option>
+                                    <option value="Electric">Electric</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group" style="flex:1">
+                                <label>Fuel Type</label>
+                                <select id="carFuel" required>
+                                    <option value="Petrol">Petrol</option>
+                                    <option value="Diesel">Diesel</option>
+                                    <option value="Electric">Electric</option>
+                                    <option value="Hybrid">Hybrid</option>
+                                    <option value="CNG">CNG</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="flex:1">
+                                <label>Transmission</label>
+                                <select id="carTrans" required>
+                                    <option value="Automatic">Automatic</option>
+                                    <option value="Manual">Manual</option>
+                                    <option value="AMT">AMT</option>
+                                    <option value="CVT">CVT</option>
+                                    <option value="DCT">DCT</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group" style="flex:1">
+                                <label>Seats</label>
+                                <input type="number" id="carSeats" placeholder="5" min="2" max="9" required>
+                            </div>
+                            <div class="form-group" style="flex:1">
+                                <label>Price Per Day (₹)</label>
+                                <input type="number" id="carPrice" placeholder="5000" min="100" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group" style="flex:1">
+                                <label>Color</label>
+                                <input type="text" id="carColor" placeholder="e.g. Pearl White">
+                            </div>
+                            <div class="form-group" style="flex:1">
+                                <label>Registration Number</label>
+                                <input type="text" id="carRegistration" placeholder="e.g. MH01AB1234">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Image URL</label>
+                            <input type="text" id="carImage" placeholder="https://... (high quality car photo URL)" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="carDescription" placeholder="Brief description of the car..." rows="3" style="background:rgba(255,255,255,0.04);border:1px solid var(--border-subtle);color:var(--text-primary);padding:12px 16px;border-radius:var(--radius-md);outline:none;font-size:0.9rem;font-family:var(--font-main);width:100%;resize:vertical;transition:var(--transition);"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Features (comma-separated)</label>
+                            <input type="text" id="carFeatures" placeholder="Air Conditioning, Bluetooth, GPS Navigation, Sunroof">
+                        </div>
+                        <div class="form-group" id="editAvailabilityGroup" style="display:none;">
+                            <label>Availability</label>
+                            <select id="carAvailability">
+                                <option value="1">Available</option>
+                                <option value="0">Unavailable</option>
+                            </select>
+                        </div>
+                        <div style="display:flex;gap:12px;margin-top:8px;">
+                            <button type="button" class="btn-primary" style="flex:1" onclick="app.handleSaveCar()">
+                                <i class="fa-solid fa-plus" id="carFormIcon"></i> <span id="carFormBtnText">Add Car</span>
+                            </button>
+                            <button type="button" class="btn-ghost" id="cancelEditBtn" style="display:none;" onclick="app.cancelEditCar()">
+                                <i class="fa-solid fa-xmark"></i> Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ======== BOOKING MODAL ======== -->
+        <div id="bookingModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="app.closeBookingModal()"><i class="fa-solid fa-xmark"></i></span>
+                <h3><i class="fa-solid fa-calendar-check" style="color:var(--accent);margin-right:10px;"></i>Book Your Car</h3>
+                <div id="bookingCarDetails"></div>
+                <form id="bookingForm" onsubmit="app.submitBooking(event)">
+                    <div class="form-group">
+                        <label>Pickup Date</label>
+                        <input type="date" id="rentalDate" required onchange="app.calculateTotal()">
+                    </div>
+                    <div class="form-group">
+                        <label>Return Date</label>
+                        <input type="date" id="returnDate" required onchange="app.calculateTotal()">
+                    </div>
+                    <div class="booking-summary">
+                        <p>Total Days: <strong id="summaryDays">0</strong></p>
+                        <p>Price Per Day: <strong id="summaryPricePerDay" style="color:var(--accent);">₹0</strong></p>
+                        <p style="border-top:1px solid var(--border-subtle);margin-top:8px;padding-top:8px;">Total Amount: <strong id="summaryAmount" style="color:var(--accent);font-size:1.1rem;">₹0</strong></p>
+                    </div>
+                    <p id="bookingError" class="error-msg"></p>
+                    <button type="submit" class="btn-primary w-100" id="btnConfirmBooking">
+                        <i class="fa-solid fa-circle-check"></i> Confirm Booking
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ======== QUICK VIEW MODAL ======== -->
+        <div id="quickViewOverlay" class="modal-overlay">
+            <div class="quick-view-modal" id="quickViewModal">
+                <button class="modal-close" onclick="app.closeQuickView()"><i class="fa-solid fa-xmark"></i></button>
+                <div class="qv-layout">
+                    <div class="qv-media" id="qvMedia">
+                        <!-- populated by JS -->
+                    </div>
+                    <div class="qv-info" id="qvInfo">
+                        <!-- populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="featureDetailsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="featureDetailsTitle">
+            <div class="feature-details-modal">
+                <button class="modal-close" onclick="app.closeFeatureDetails()" aria-label="Close details"><i class="fa-solid fa-xmark"></i></button>
+                <div class="section-label" id="featureDetailsEyebrow">LuxeDrive guide</div>
+                <h2 id="featureDetailsTitle">Feature details</h2>
+                <p id="featureDetailsBody"></p>
+                <div class="feature-detail-list" id="featureDetailsList"></div>
+                <button class="btn-primary" id="featureDetailsAction" onclick="app.handleFeatureAction()"><i class="fa-solid fa-arrow-right"></i> Explore fleet</button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 LuxeDrive. All rights reserved. &nbsp;|&nbsp; <a href="#">Privacy</a> &nbsp;|&nbsp; <a href="#">Terms</a></p>
+    </footer>
+
+    <script src="./js/app.js"></script>
+</body>
+</html>
